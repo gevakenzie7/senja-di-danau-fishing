@@ -1,0 +1,5 @@
+html,body{margin:0;padding:0;background:#1b2436;font-family:Georgia,'Times New Roman',serif;color:#f3e9d2}
+#wrap{max-width:1280px;margin:0 auto;padding:10px}
+canvas{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.55);background:#87b5c9}
+#hint{padding:10px 6px;font-size:15px;line-height:1.5;color:#cfd8e6;text-align:center}
+#hint b{color:#ffd98a}
