@@ -1,8 +1,8 @@
 # Senja di Danau — Sari's Last Cast
 
-[![make.fun](https://img.shields.io/badge/make.fun-fishing_game_%24100-2ea44f)](https://make.fun)
-[![playable](https://img.shields.io/badge/playable-in_browser-blue)](#how-to-play)
-[![offline](https://img.shields.io/badge/offline-no_dependencies-orange)](#how-to-play)
+[![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/gevakenzie7/senja-di-danau-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/gevakenzie7/senja-di-danau-fishing/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 
 A one-afternoon fishing game about a daughter, a bamboo rod, and a lake
 that remembers.

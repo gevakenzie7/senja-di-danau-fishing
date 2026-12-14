@@ -1,16 +1,27 @@
-// Hand-in program for Senja di Danau (make.fun fishing bounty).
-// Copies the playable game and its screenshots to the output directory
-// and writes the dossier the judge reads, using the kit's own library.
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { buildDossier, DossierError, type DossierCaps } from "./vendor/makefun-game.ts";
+// Senja di Danau — Sari's Last Cast: hand-in program for the make.fun
+// fishing bounty. Copies the static game and its screenshots beside this
+// file into the output directory, then writes dossier.json there with the
+// vendored make.fun library so the judge can read the entry.
+// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-const here = fileURLToPath(new URL(".", import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 
-// The scorer's caps for this competition, so a local run refuses exactly
-// what the grader would refuse.
+const repoDir = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+mkdirSync(outputDir, { recursive: true });
+cpSync(join(repoDir, 'game'), join(outputDir, 'game'), { recursive: true });
+
+const shotsDir = join(repoDir, 'screenshots');
+mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
+if (existsSync(shotsDir)) {
+  cpSync(shotsDir, join(outputDir, 'screenshots'), { recursive: true });
+}
+
+// Caps the scorer applies to this competition's dossier and game files.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -19,21 +30,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-function handIn(): void {
-  mkdirSync(out, { recursive: true });
-  cpSync(join(here, "game"), join(out, "game"), { recursive: true });
-  mkdirSync(join(out, "screenshots"), { recursive: true });
-  if (existsSync(join(here, "screenshots"))) {
-    cpSync(join(here, "screenshots"), join(out, "screenshots"), { recursive: true });
-  }
-  writeFileSync(join(out, "dossier.json"), buildDossier(out, caps));
-  console.log("handed in: game/, screenshots/ and dossier.json written to " + out);
-}
-
-try {
-  handIn();
-} catch (err) {
-  if (!(err instanceof DossierError)) throw err;
-  console.error("main.ts: no dossier.json written: " + err.message);
-  process.exitCode = 1;
-}
+const dossier = buildDossier(outputDir, caps);
+if (dossier.length > 1572864) throw new Error('dossier over the 1536 KiB competition cap');
+writeFileSync(join(outputDir, 'dossier.json'), dossier);
+console.log(`dossier.json written (${dossier.length} bytes)`);
